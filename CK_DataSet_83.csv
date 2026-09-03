@@ -1,0 +1,122 @@
+﻿STT;Bảng;Tên Bảng Chi Tiết;Tên Cột Chuẩn CSDL;Kiểu Dữ Liệu;Ràng Buộc;Diễn Giải & Ánh Xạ;Tầng Data;Bản Chất
+1;B1;raw_price_daily;symbol;VARCHAR(10);PK, NOT NULL;Mã cổ phiếu;T1;RAW
+2;B1;raw_price_daily;trade_date;DATE;PK, NOT NULL;Ngày giao dịch;T1;RAW
+3;B1;raw_price_daily;open;DOUBLE;NOT NULL;Giá mở cửa khớp sàn;T1;RAW
+4;B1;raw_price_daily;high;DOUBLE;NOT NULL;Giá cao nhất khớp sàn;T1;RAW
+5;B1;raw_price_daily;low;DOUBLE;NOT NULL;Giá thấp nhất khớp sàn;T1;RAW
+6;B1;raw_price_daily;close;DOUBLE;NOT NULL;Giá đóng cửa thô khớp sàn;T1;RAW
+7;B1;raw_price_daily;adj_close;DOUBLE;NOT NULL;Giá đóng cửa điều chỉnh chia tách;T1;SOURCE_SNAPSHOT
+8;B1;raw_price_daily;volume;BIGINT;NOT NULL;Tổng khối lượng khớp lệnh;T1;RAW
+9;B1;raw_price_daily;turnover;DOUBLE;NULL;Tổng giá trị giao dịch;T1;RAW
+10;B1;raw_price_daily;pct_change;DOUBLE;NULL;Tỷ lệ thay đổi giá ngày;T1;SOURCE_SNAPSHOT
+11;B1;raw_price_daily;foreign_buy_vol;BIGINT;NULL;Khối lượng Ngoại mua khớp lệnh;T1;RAW
+12;B1;raw_price_daily;foreign_sell_vol;BIGINT;NULL;Khối lượng Ngoại bán khớp lệnh;T1;RAW
+13;B1;raw_price_daily;foreign_buy_val;DOUBLE;NULL;Giá trị Ngoại mua khớp lệnh;T1;RAW
+14;B1;raw_price_daily;foreign_sell_val;DOUBLE;NULL;Giá trị Ngoại bán khớp lệnh;T1;RAW
+15;B1;raw_price_daily;prop_buy_vol;BIGINT;NULL;Khối lượng Tự doanh mua;T1;RAW
+16;B1;raw_price_daily;prop_sell_vol;BIGINT;NULL;Khối lượng Tự doanh bán;T1;RAW
+17;B1;raw_price_daily;prop_buy_val;DOUBLE;NULL;Giá trị Tự doanh mua;T1;RAW
+18;B1;raw_price_daily;prop_sell_val;DOUBLE;NULL;Giá trị Tự doanh bán;T1;RAW
+19;B1;raw_price_daily;foreign_room_pct;DOUBLE;NULL;Tỷ lệ sở hữu nước ngoài hiện tại;T1;SOURCE_SNAPSHOT
+20;B1;raw_price_daily;market_cap;DOUBLE;NULL;Vốn hóa thị trường PIT;T1;SOURCE_SNAPSHOT
+21;B1;raw_price_daily;pe;DOUBLE;NULL;Hệ số P/E snapshot CTCK;T1;SOURCE_SNAPSHOT
+22;B1;raw_price_daily;pb;DOUBLE;NULL;Hệ số P/B snapshot CTCK;T1;SOURCE_SNAPSHOT
+23;B2;raw_financial_quarter;symbol;VARCHAR(10);PK, NOT NULL;Mã cổ phiếu;T1;RAW
+24;B2;raw_financial_quarter;period;VARCHAR(10);PK, NOT NULL;Kỳ báo cáo (VD: 2026-Q2);T1;RAW
+25;B2;raw_financial_quarter;publish_date;DATE;PK, NOT NULL;Ngày công bố BCTC (PIT/Restated);T1;RAW
+26;B2;raw_financial_quarter;net_revenue;DOUBLE;NULL;Doanh thu thuần;T1;RAW
+27;B2;raw_financial_quarter;cogs;DOUBLE;NULL;Giá vốn hàng bán;T1;RAW
+28;B2;raw_financial_quarter;gross_profit;DOUBLE;NULL;Lợi nhuận gộp;T1;RAW
+29;B2;raw_financial_quarter;financial_income;DOUBLE;NULL;Doanh thu tài chính;T1;RAW
+30;B2;raw_financial_quarter;financial_expense;DOUBLE;NULL;Chi phí tài chính;T1;RAW
+31;B2;raw_financial_quarter;interest_expense;DOUBLE;NULL;Chi phí lãi vay;T1;RAW
+32;B2;raw_financial_quarter;operating_profit;DOUBLE;NULL;Lợi nhuận thuần HĐKD;T1;RAW
+33;B2;raw_financial_quarter;minority_interest;DOUBLE;NULL;Lợi ích CĐ không kiểm soát;T1;RAW
+34;B2;raw_financial_quarter;net_income;DOUBLE;NULL;LNST cổ đông công ty mẹ;T1;RAW
+35;B2;raw_financial_quarter;cash_and_equiv;DOUBLE;NULL;Tiền & tương đương tiền;T1;RAW
+36;B2;raw_financial_quarter;short_investments;DOUBLE;NULL;Đầu tư tài chính ngắn hạn;T1;RAW
+37;B2;raw_financial_quarter;receivables;DOUBLE;NULL;Phải thu ngắn hạn;T1;RAW
+38;B2;raw_financial_quarter;inventories;DOUBLE;NULL;Hàng tồn kho;T1;RAW
+39;B2;raw_financial_quarter;cip;DOUBLE;NULL;Chi phí XDCB dở dang;T1;RAW
+40;B2;raw_financial_quarter;total_assets;DOUBLE;NULL;Tổng tài sản;T1;RAW
+41;B2;raw_financial_quarter;short_payables;DOUBLE;NULL;Phải trả người bán ngắn hạn;T1;RAW
+42;B2;raw_financial_quarter;short_debt;DOUBLE;NULL;Vay nợ ngắn hạn;T1;RAW
+43;B2;raw_financial_quarter;long_debt;DOUBLE;NULL;Vay nợ dài hạn;T1;RAW
+44;B2;raw_financial_quarter;total_debt;DOUBLE;NULL;Tổng nợ vay (short_debt+long_debt);T2;DERIVED-T2
+45;B2;raw_financial_quarter;total_liabilities;DOUBLE;NULL;Tổng nợ phải trả;T1;RAW
+46;B2;raw_financial_quarter;equity;DOUBLE;NULL;Vốn chủ sở hữu;T1;RAW
+47;B2;raw_financial_quarter;cfo;DOUBLE;NULL;Dòng tiền thuần từ HĐKD;T1;RAW
+48;B2;raw_financial_quarter;capex;DOUBLE;NULL;Chi mua sắm TSCĐ;T1;RAW
+49;B2;raw_financial_quarter;cff;DOUBLE;NULL;Dòng tiền thuần từ HĐ tài chính;T1;RAW
+50;B2;raw_financial_quarter;ending_cash;DOUBLE;NULL;Tiền và tương đương cuối kỳ;T1;RAW
+51;B2;raw_financial_quarter;eps;DOUBLE;NULL;EPS snapshot CTCK;T1;SOURCE_SNAPSHOT
+52;B2;raw_financial_quarter;bvps;DOUBLE;NULL;Giá trị sổ sách mỗi CP snapshot;T1;SOURCE_SNAPSHOT
+53;B2;raw_financial_quarter;roe;DOUBLE;NULL;Tỷ suất ROE snapshot;T1;SOURCE_SNAPSHOT
+54;B2;raw_financial_quarter;gross_margin;DOUBLE;NULL;Biên lợi nhuận gộp snapshot;T1;SOURCE_SNAPSHOT
+55;B3;raw_intraday_micro;symbol;VARCHAR(10);PK, NOT NULL;Mã chứng khoán;T1;RAW
+56;B3;raw_intraday_micro;timestamp;DATETIME;PK, NOT NULL;Dấu thời gian phút;T1;RAW
+57;B3;raw_intraday_micro;open;DOUBLE;NOT NULL;Giá mở 1 phút;T1;RAW
+58;B3;raw_intraday_micro;high;DOUBLE;NOT NULL;Giá cao 1 phút;T1;RAW
+59;B3;raw_intraday_micro;low;DOUBLE;NOT NULL;Giá thấp 1 phút;T1;RAW
+60;B3;raw_intraday_micro;close;DOUBLE;NOT NULL;Giá đóng 1 phút;T1;RAW
+61;B3;raw_intraday_micro;volume;BIGINT;NOT NULL;Khối lượng khớp 1 phút;T1;RAW
+62;B3;raw_intraday_micro;active_buy_vol;BIGINT;NULL;Khối lượng chủ động mua;T1;RAW
+63;B3;raw_intraday_micro;active_sell_vol;BIGINT;NULL;Khối lượng chủ động bán;T1;RAW
+64;B3;raw_intraday_micro;bid_price_1;DOUBLE;NULL;Mức giá mua 1 tốt nhất;T1;RAW
+65;B3;raw_intraday_micro;bid_vol_1;BIGINT;NULL;Khối lượng chờ mua mức 1;T1;RAW
+66;B3;raw_intraday_micro;ask_price_1;DOUBLE;NULL;Mức giá bán 1 tốt nhất;T1;RAW
+67;B3;raw_intraday_micro;ask_vol_1;BIGINT;NULL;Khối lượng chờ bán mức 1;T1;RAW
+68;B4;raw_corporate_events;symbol;VARCHAR(10);PK, NOT NULL;Mã chứng khoán;T1;RAW
+69;B4;raw_corporate_events;event_id;VARCHAR(50);PK, NOT NULL;Mã định danh sự kiện (System);T1;RAW
+70;B4;raw_corporate_events;event_type;VARCHAR(20);NOT NULL;Loại: INSIDER / DIVIDEND;T1;RAW
+71;B4;raw_corporate_events;announce_date;DATE;NULL;Ngày công bố thông tin ra thị trường;T1;RAW
+72;B4;raw_corporate_events;reg_start_date;DATE;NULL;(Nội bộ) Ngày bắt đầu đăng ký GD;T1;RAW
+73;B4;raw_corporate_events;reg_end_date;DATE;NULL;(Nội bộ) Ngày kết thúc đăng ký GD;T1;RAW
+74;B4;raw_corporate_events;ex_dividend_date;DATE;NULL;(Cổ tức) Ngày GD không hưởng quyền;T1;RAW
+75;B4;raw_corporate_events;record_date;DATE;NULL;(Cổ tức) Ngày chốt danh sách;T1;RAW
+76;B4;raw_corporate_events;payment_date;DATE;NULL;(Cổ tức) Ngày thực tế thanh toán;T1;RAW
+77;B4;raw_corporate_events;insider_name;VARCHAR(255);NULL;Tên người nội bộ / cổ đông lớn;T1;RAW
+78;B4;raw_corporate_events;deal_type;VARCHAR(10);NULL;Loại giao dịch: BUY / SELL;T1;RAW
+79;B4;raw_corporate_events;deal_reg_vol;BIGINT;NULL;Khối lượng đăng ký;T1;RAW
+80;B4;raw_corporate_events;deal_exec_vol;BIGINT;NULL;Khối lượng thực hiện khớp;T1;RAW
+81;B4;raw_corporate_events;deal_price;DOUBLE;NULL;Mức giá giao dịch nội bộ khớp;T1;RAW
+82;B4;raw_corporate_events;div_cash_rate;DOUBLE;NULL;Tỷ lệ cổ tức tiền mặt;T1;RAW
+83;B4;raw_corporate_events;div_share_rate;DOUBLE;NULL;Tỷ lệ cổ tức cổ phiếu / thưởng;T1;RAW
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
+;;;;;;;;
